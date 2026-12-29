@@ -1,0 +1,8 @@
+Goal replicate 
+https://ecampus.edenuniversity.edu.zm/
+then:
+host the frontend
+using vercel
+source code kept in github
+database---supabase
+----

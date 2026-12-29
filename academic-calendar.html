@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Calendar - eCampus</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://cdn.lineicons.com/4.0/lineicons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.tailwindcss.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@5.0.3/dist/style.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" rel="stylesheet">
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" rel="stylesheet">
+    <link href="css/tailwind.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.3.8/css/buttons.dataTables.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'] },
+                extend: {
+                    colors: {
+                        primary: {50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63',950:'#083344'},
+                        secondary:{50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b',950:'#022c22'}
+                    }
+                }
+            }
+        }
+    </script>
+    <style>[id^="toast-"]{transition:opacity 0.3s ease-in-out;}</style>
+</head>
+<body class="bg-slate-50 font-sans">
+    <div class="min-h-screen flex">
+        <aside b-ueyzdzknzw="" id="sidebar" class="fixed inset-y-0 left-0 bg-primary-800 text-white w-72 transform transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 z-50 shadow-lg">
+            <!-- Sidebar Header -->
+            <div b-ueyzdzknzw="" class="flex items-center justify-between h-16 px-4 border-b border-primary-700">
+                <div b-ueyzdzknzw="" class="flex items-center gap-2">
+                    <button b-ueyzdzknzw="" id="sidebar-toggle" class="p-2 rounded-lg hover:bg-primary-700 lg:hidden">
+                        <i b-ueyzdzknzw="" class="lni lni-grid-alt text-xl"></i>
+                    </button>
+                    <a b-ueyzdzknzw="" href="#" class="text-xl font-bold flex items-center">
+                        <!-- Dynamic Institution Logo -->
+                        <img b-ueyzdzknzw="" src="images/institution-logo.png" alt="Eden University Logo" class="h-8 w-auto mr-3">
+
+                        <span b-ueyzdzknzw="">Academi<span b-ueyzdzknzw="" class="text-lg text-secondary-500">X</span></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar Content -->
+            <div b-ueyzdzknzw="" class="py-2 flex flex-col h-[calc(100vh-4rem)] overflow-y-auto">
+                <div b-ueyzdzknzw="" class="px-4 py-2 text-xs font-semibold text-primary-200 uppercase tracking-wider">
+                    Main
+                </div>
+
+
+                <!-- Navigation partial will go here -->
+                
+<div class="space-y-1 py-2">
+    <!-- Home Link based on role -->
+        <a class="flex items-center gap-2 px-4 py-2.5 text-primary-100 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 my-0.5" href="dashboard.html">
+            <i class="lni lni-home text-lg"></i>
+            <span>Home</span>
+        </a>
+
+    <!-- ADMIN SECTION -->
+
+
+
+
+    <!-- REGISTRAR SECTION -->
+
+
+
+
+
+
+
+
+
+
+    <!-- CANDIDATE SECTION -->
+
+    <!-- STUDENT SECTION -->
+        <div class="px-4 py-2 mt-3 mb-1 text-xs font-semibold text-primary-200 uppercase tracking-wider">
+            Academics
+        </div>
+        <button onclick="toggleMenu('studentAcademics')" class="w-full flex items-center justify-between px-4 py-2.5 text-primary-100 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 my-0.5">
+            <div class="flex items-center gap-2">
+                <i class="material-icons text-lg">school</i>
+                <span>Academic Management</span>
+            </div>
+            <i class="material-icons transform transition-transform duration-200" id="studentAcademics-icon">expand_more</i>
+        </button>
+        <ul id="studentAcademics" class="hidden mt-1 ml-2 space-y-0.5">
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="register-courses.html">
+                    <i class="material-icons text-lg">how_to_reg</i>
+                    <span>Register Courses</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="registration-history.html">
+                    <i class="material-icons text-lg">history</i>
+                    <span>Registration History</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="my-courses.html">
+                    <i class="material-icons text-lg">school</i>
+                    <span>My Courses</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="results.html">
+                    <i class="material-icons text-lg">assessment</i>
+                    <span>Academic Results</span>
+                </a>
+            </li>
+                <li>
+                    <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="exam-docket.html">
+                        <i class="material-icons text-lg">how_to_reg</i>
+                        <span>Exam Docket</span>
+                    </a>
+                </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="result-appeals.html">
+                    <i class="material-icons text-lg">rate_review</i>
+                    <span>Result Appeals</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="academic-request.html">
+                    <i class="lni lni-pencil text-lg"></i>
+                    <span>Academic Request</span>
+                </a>
+            </li>
+        </ul>
+        <button onclick="toggleMenu('studentSchedule')" class="w-full flex items-center justify-between px-4 py-2.5 text-primary-100 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 my-0.5">
+            <div class="flex items-center gap-2">
+                <i class="material-icons text-lg">schedule</i>
+                <span>Schedule</span>
+            </div>
+            <i class="material-icons transform transition-transform duration-200" id="studentSchedule-icon" style="transform: rotate(180deg);">expand_more</i>
+        </button>
+        <ul id="studentSchedule" class="mt-1 ml-2 space-y-0.5">
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="timetable.html">
+                    <i class="material-icons text-lg">schedule</i>
+                    <span>My Timetable</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="online-meetings.html">
+                    <i class="material-icons text-lg">videocam</i>
+                    <span>Online Meetings</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm bg-primary-700 text-white" href="academic-calendar.html">
+                    <i class="material-icons text-lg">event_note</i>
+                    <span>Academic Calendar</span>
+                </a>
+            </li>
+        </ul>
+        <div class="px-4 py-2 mt-3 mb-1 text-xs font-semibold text-primary-200 uppercase tracking-wider">
+            Student Services
+        </div>
+        <button onclick="toggleMenu('studentServices')" class="w-full flex items-center justify-between px-4 py-2.5 text-primary-100 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 my-0.5">
+            <div class="flex items-center gap-2">
+                <i class="material-icons text-lg">support</i>
+                <span>Services</span>
+            </div>
+            <i class="material-icons transform transition-transform duration-200" id="studentServices-icon">expand_more</i>
+        </button>
+        <ul id="studentServices" class="hidden mt-1 ml-2 space-y-0.5">
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="finance.html">
+                    <i class="material-icons text-lg">account_balance_wallet</i>
+                    <span>Finance</span>
+                </a>
+            </li>
+            <li>
+                <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="study-permit.html">
+                    <i class="material-icons text-lg">badge</i>
+                    <span>Study Permit</span>
+                </a>
+            </li>
+        </ul>
+
+    <!-- LECTURER SECTION -->
+
+
+    <!-- PROGRAM COORDINATOR SECTION -->
+
+
+    <!-- HOD SECTION -->
+
+
+    <!-- VC SECTION -->
+
+
+    <!-- DEAN SECTION -->
+
+
+        <!-- Accommodation Section -->
+        <div class="px-4 py-2 mt-3 mb-1 text-xs font-semibold text-primary-200 uppercase tracking-wider">
+            Accommodation
+        </div>
+        <!-- Accommodation Management -->
+        <button onclick="toggleMenu('adminAccommodation')" class="w-full flex items-center justify-between px-4 py-2.5 text-primary-100 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 my-0.5">
+            <div class="flex items-center gap-2">
+                <i class="material-icons text-lg">apartment</i>
+                <span>Accommodation</span>
+            </div>
+            <i class="material-icons transform transition-transform duration-200" id="adminAccommodation-icon">expand_more</i>
+        </button>
+        <ul id="adminAccommodation" class="hidden mt-1 ml-2 space-y-0.5">
+                <li>
+                    <a class="flex items-center gap-2 px-4 py-2 text-primary-200 hover:bg-primary-700 hover:text-white transition-colors rounded-md mx-3 text-sm" href="accommodation.html">
+                        <i class="material-icons text-lg">apartment</i>
+                        <span>Apply For A Room</span>
+                    </a>
+                </li>
+
+        </ul>
+        <!-- HOSTEL MANAGER SECTION -->
+
+    <!-- REPORTS SECTION - Add this before the "Other" section -->
+
+
+    <!-- Dev SECTION -->
+
+</div>
+
+<script>
+    // Define toggleMenu in the global scope so it's available immediately
+    function toggleMenu(menuId) {
+        const menu = document.getElementById(menuId);
+        const icon = document.getElementById(menuId + '-icon');
+        menu.classList.toggle('hidden');
+        if (menu.classList.contains('hidden')) {
+            icon.style.transform = 'rotate(0deg)';
+        } else {
+            icon.style.transform = 'rotate(180deg)';
+        }
+        // Save menu state to localStorage
+        const menuStates = JSON.parse(localStorage.getItem('menuStates') || '{}');
+        menuStates[menuId] = !menu.classList.contains('hidden');
+        localStorage.setItem('menuStates', JSON.stringify(menuStates));
+    }
+
+    // Restore menu state on page load.
+    // NOTE: Every dropdown <ul> in this file now starts with the "hidden" class
+    // in the markup itself, so on a first-ever visit (no localStorage entry yet)
+    // ALL nav sections render collapsed/minimized by default. Only menus that the
+    // user has previously expanded (and saved to localStorage as open=true) will
+    // be re-opened here.
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuStates = JSON.parse(localStorage.getItem('menuStates') || '{}');
+        for (const menuId in menuStates) {
+            const menu = document.getElementById(menuId);
+            const icon = document.getElementById(menuId + '-icon');
+            if (menu && icon && menuStates[menuId]) {
+                menu.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        const navLinks = document.querySelectorAll('a[href]');
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath ||
+                (currentPath.includes(link.getAttribute('href')) && link.getAttribute('href') !== '/')) {
+                // Add styles to highlight active link
+                link.classList.add('bg-primary-700', 'text-white');
+                link.classList.remove('text-primary-100', 'text-primary-200');
+
+                // If link is in a submenu, make sure parent menu is open
+                const parentMenu = link.closest('ul[id]');
+                if (parentMenu && parentMenu.id) {
+                    parentMenu.classList.remove('hidden');
+                    const parentIcon = document.getElementById(parentMenu.id + '-icon');
+                    if (parentIcon) {
+                        parentIcon.style.transform = 'rotate(180deg)';
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+
+                <div b-ueyzdzknzw="" class="mt-auto p-4 border-t border-primary-700">
+                    <div b-ueyzdzknzw="" class="bg-primary-700/50 rounded-lg p-3">
+                        <div b-ueyzdzknzw="" class="flex items-center mb-3">
+                            <div b-ueyzdzknzw="" class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-800 to-secondary-700 flex items-center justify-center mr-3">
+                                <span b-ueyzdzknzw="" class="text-white text-sm font-medium">
+                                    2
+                                </span>
+                            </div>
+                            <div b-ueyzdzknzw="">
+                                <div b-ueyzdzknzw="" class="text-sm font-medium text-white">
+                                    2024062995@edenuniversity.education
+                                </div>
+                                <div b-ueyzdzknzw="" class="text-xs text-primary-200">
+                                    Student
+                                </div>
+                            </div>
+                        </div>
+                        <a class="flex items-center justify-center gap-2 w-full py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-md text-sm font-medium transition-colors" href="index.html">
+                            <i b-ueyzdzknzw="" class="material-icons text-sm">logout</i>
+                            <span b-ueyzdzknzw="">Sign out</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <div class="flex-1 lg:ml-72 flex flex-col">
+            <nav b-ueyzdzknzw="" class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+                <div b-ueyzdzknzw="" class="h-16 flex items-center justify-between px-4">
+                    <!-- Left Side -->
+                    <div b-ueyzdzknzw="" class="flex items-center gap-4">
+                        <button b-ueyzdzknzw="" id="mobile-menu" class="p-2 rounded-lg hover:bg-slate-100 lg:hidden">
+                            <i b-ueyzdzknzw="" class="material-icons">menu</i>
+                        </button>
+
+                        <!-- Breadcrumb -->
+                        <div b-ueyzdzknzw="" class="hidden md:flex items-center text-sm">
+                            <a b-ueyzdzknzw="" href="dashboard.html" class="text-slate-500 hover:text-primary-700">eCampus</a>
+                            <span b-ueyzdzknzw="" class="mx-2 text-slate-400">/</span>
+                            <span b-ueyzdzknzw="" class="font-medium text-slate-800">Academic Calendar</span>
+                        </div>
+                    </div>
+
+                    <div b-ueyzdzknzw="" class="flex items-center gap-4">
+                        <!-- Search Bar -->
+                        <div b-ueyzdzknzw="" class="hidden md:flex items-center">
+                            <div b-ueyzdzknzw="" class="relative">
+                                <input b-ueyzdzknzw="" type="search" placeholder="Search..." class="w-64 pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm">
+                                <i b-ueyzdzknzw="" class="material-icons absolute left-3 top-2 text-slate-400 text-sm">search</i>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div b-ueyzdzknzw="" class="flex items-center gap-2">
+                            <!-- Notification Button -->
+                            <div b-ueyzdzknzw="" class="relative">
+                                <button b-ueyzdzknzw="" class="p-2 rounded-lg hover:bg-slate-100 transition-all duration-200 relative">
+                                    <i b-ueyzdzknzw="" class="material-icons text-slate-600">notifications</i>
+                                    <span b-ueyzdzknzw="" class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-secondary-500 rounded-full border-2 border-white"></span>
+                                </button>
+                            </div>
+
+                            <!-- Settings Button -->
+                            <button b-ueyzdzknzw="" class="p-2 rounded-lg hover:bg-slate-100 transition-all duration-200">
+                                <i b-ueyzdzknzw="" class="material-icons text-slate-600">settings</i>
+                            </button>
+
+                            <!-- Profile Button -->
+                            <div b-ueyzdzknzw="" class="relative">
+                                <button b-ueyzdzknzw="" onclick="toggleDropdown()" class="flex items-center gap-3 pl-2 pr-1 py-1 rounded-lg hover:bg-slate-100 transition-all duration-200">
+                                    <div b-ueyzdzknzw="" class="relative">
+                                        <div b-ueyzdzknzw="" class="h-8 w-8 rounded-full bg-gradient-to-br from-primary-700 to-secondary-600 flex items-center justify-center">
+                                            <span b-ueyzdzknzw="" class="text-white text-sm font-medium">
+                                                2
+                                            </span>
+                                        </div>
+                                        <span b-ueyzdzknzw="" class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white"></span>
+                                    </div>
+                                    <i b-ueyzdzknzw="" class="material-icons text-slate-400 text-lg">expand_more</i>
+                                </button>
+
+                                <!-- Dropdown Menu -->
+                                <div b-ueyzdzknzw="" id="userDropdown" class="hidden absolute right-0 top-full mt-1 w-56 bg-white rounded-lg shadow-lg border border-slate-200 py-1.5 z-50">
+                                    <!-- User Info -->
+                                    <div b-ueyzdzknzw="" class="px-4 py-2 border-b border-slate-100">
+                                        <div b-ueyzdzknzw="" class="text-sm font-semibold text-slate-800">
+                                            2024062995@edenuniversity.education
+                                        </div>
+                                        <div b-ueyzdzknzw="" class="text-xs text-slate-500">
+                                            Student
+                                        </div>
+                                    </div>
+
+                                    <!-- Menu Items -->
+                                    <a class="flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors duration-200" href="profile.html">
+                                        <i b-ueyzdzknzw="" class="material-icons text-slate-400 text-lg">person</i>
+                                        Profile
+                                    </a>
+                                    <a b-ueyzdzknzw="" href="#" class="flex items-center gap-3 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors duration-200">
+                                        <i b-ueyzdzknzw="" class="material-icons text-slate-400 text-lg">settings</i>
+                                        Settings
+                                    </a>
+
+                                    <div b-ueyzdzknzw="" class="h-px bg-slate-100 mx-3 my-1"></div>
+
+                                        <a class="flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors duration-200" href="index.html">
+                                            <i b-ueyzdzknzw="" class="material-icons text-red-500 text-lg">logout</i>
+                                            Logout
+                                        </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <main b-ueyzdzknzw="" class="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 flex flex-col min-h-screen">
+
+                <!-- Main Content Area -->
+                <div b-ueyzdzknzw="" class="p-2 flex-1">
+                    
+<div class="min-h-screen bg-slate-50 p-6">
+    <!-- Header Section -->
+    <div class="flex flex-col md:flex-row justify-between items-center h-24 mb-4">
+        <div class="flex items-center text-slate-800">
+            <i class="material-icons text-3xl mr-2">event</i>
+            <div>
+                <h1 class="text-2xl font-bold">Academic Calendar</h1>
+                <p class="text-sm text-slate-600">View academic events and deadlines</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Card -->
+    <div class="bg-white rounded-xl shadow-sm mb-6">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-slate-800">Filters</h2>
+                <button id="toggleFiltersBtn" class="text-cyan-600 hover:text-cyan-800 flex items-center text-sm">
+                    <i class="material-icons text-sm mr-1">tune</i>
+                    <span>Toggle Filters</span>
+                </button>
+            </div>
+            
+            <div id="filtersContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Academic Year -->
+                <div>
+                    <label for="academicYearSelect" class="block text-sm font-medium text-slate-700 mb-1">Academic Year</label>
+                    <select id="academicYearSelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm">
+                            <option value="21" selected="selected">2027</option>
+                            <option value="22" selected="selected">2026 - 2027 Nov-Dec</option>
+                            <option value="20" selected="selected">2026 - 2027</option>
+                            <option value="19" selected="selected">2026</option>
+                            <option value="18">2025-2026 Nov-Dec</option>
+                            <option value="2" selected="selected">2025 - 2026</option>
+                            <option value="3">2025</option>
+                            <option value="4">2024 - 2025</option>
+                            <option value="5">2024</option>
+                            <option value="6">2023-2024</option>
+                            <option value="7">2023</option>
+                            <option value="8">2022-2023</option>
+                            <option value="9">2022</option>
+                            <option value="10">2021-2022</option>
+                            <option value="11">2021</option>
+                            <option value="13">2020-2021</option>
+                            <option value="12">2020</option>
+                            <option value="15">2019-2020</option>
+                            <option value="14">2019</option>
+                            <option value="17">2018-2019</option>
+                            <option value="16">2018</option>
+                    </select>
+                </div>
+
+                <!-- School -->
+                <div>
+                    <label for="schoolSelect" class="block text-sm font-medium text-slate-700 mb-1">School</label>
+                    <select id="schoolSelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm">
+                        <option value="">All Schools</option>
+                            <option value="1">School of Education, Humanities and Social Sciences</option>
+                            <option value="4">School of Law and Business Studies</option>
+                            <option value="2">School of Medicine</option>
+                            <option value="6">School of Natural Sciences</option>
+                            <option value="5">School of Nursing and Midwifery Sciences</option>
+                            <option value="3">School of Pharmacy</option>
+                    </select>
+                </div>
+
+                <!-- Programme (will be populated via AJAX) -->
+                <div>
+                    <label for="programmeSelect" class="block text-sm font-medium text-slate-700 mb-1">Programme</label>
+                    <select id="programmeSelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm"><option value="">All Programmes</option></select>
+                </div>
+
+                <!-- Programme Level -->
+                <div>
+                    <label for="programmeLevelSelect" class="block text-sm font-medium text-slate-700 mb-1">Programme Level</label>
+                    <select id="programmeLevelSelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm">
+                        <option value="">All Levels</option>
+                            <option value="8">Advanced Diploma</option>
+                            <option value="10">Associate Degree</option>
+                            <option value="2">Bachelors</option>
+                            <option value="4">Certificate</option>
+                            <option value="3">Diploma</option>
+                            <option value="12">Graduate Certificate</option>
+                            <option value="13">Graduate Diploma</option>
+                            <option value="9">Higher Certificate</option>
+                            <option value="7">Honours Degree</option>
+                            <option value="1">Masters</option>
+                            <option value="5">PhD</option>
+                            <option value="6">Postgraduate Diploma</option>
+                            <option value="14">Post-Masters Certificate</option>
+                            <option value="11">Professional Certificate</option>
+                    </select>
+                </div>
+
+                <!-- Mode of Study -->
+                <div>
+                    <label for="modeOfStudySelect" class="block text-sm font-medium text-slate-700 mb-1">Mode of Study</label>
+                    <select id="modeOfStudySelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm">
+                        <option value="">All Modes</option>
+                            <option value="5">Blended/Hybrid</option>
+                            <option value="3">Distance</option>
+                            <option value="6">Evening</option>
+                            <option value="1">Full Time</option>
+                            <option value="4">Online</option>
+                            <option value="2">Part Time</option>
+                    </select>
+                </div>
+
+                <!-- Student Year -->
+                <div>
+                    <label for="studentYearSelect" class="block text-sm font-medium text-slate-700 mb-1">Student Year</label>
+                    <select id="studentYearSelect" class="block w-full rounded-md border-slate-300 shadow-sm focus:border-cyan-500 focus:ring-cyan-500 sm:text-sm">
+                        <option value="">All Years</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                        <option value="4">Year 4</option>
+                        <option value="5">Year 5</option>
+                    </select>
+                </div>
+            </div>
+
+                <div class="mt-4 p-3 bg-cyan-50 rounded-lg border border-cyan-100">
+                    <h3 class="text-sm font-medium text-cyan-800 mb-2">Your Academic Profile</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-cyan-700">
+                        <div>
+                            <span class="font-medium">School:</span> School of Education, Humanities and Social Sciences
+                        </div>
+                        <div>
+                            <span class="font-medium">Programme:</span> Bachelor of Science in Information and Communication Technology
+                        </div>
+                        <div>
+                            <span class="font-medium">Level:</span> Bachelors
+                        </div>
+                        <div>
+                            <span class="font-medium">Mode:</span> Full Time
+                        </div>
+                        <div>
+                            <span class="font-medium">Year:</span> 3
+                        </div>
+                        <div>
+                            <span class="font-medium">Semester:</span> 2
+                        </div>
+                    </div>
+                    <div class="mt-2 flex justify-end">
+                        <button id="useMyProfileBtn" class="text-xs bg-cyan-600 text-white px-3 py-1 rounded hover:bg-cyan-700 transition-colors">
+                            Filter Events for My Profile
+                        </button>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <!-- Calendar Card -->
+    <div class="bg-white rounded-xl shadow-sm mb-6">
+        <div class="p-6">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4">Events Calendar</h2>
+            
+            <!-- View Type Toggle -->
+            <div class="mb-4 flex justify-between items-center">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" id="monthViewBtn" class="bg-cyan-600 text-white px-4 py-2 text-sm font-medium rounded-l-lg hover:bg-cyan-700">
+                        Month
+                    </button>
+                    <button type="button" id="weekViewBtn" class="bg-slate-200 text-slate-800 px-4 py-2 text-sm font-medium hover:bg-slate-300">
+                        Week
+                    </button>
+                    <button type="button" id="listViewBtn" class="bg-slate-200 text-slate-800 px-4 py-2 text-sm font-medium rounded-r-lg hover:bg-slate-300">
+                        List
+                    </button>
+                </div>
+                <div>
+                    <button id="todayBtn" class="bg-slate-200 text-slate-800 px-4 py-2 text-sm font-medium rounded-lg hover:bg-slate-300">
+                        Today
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Calendar Container -->
+            <div id="calendar" class="mt-4 fc fc-media-screen fc-direction-ltr fc-theme-standard"><div class="fc-header-toolbar fc-toolbar fc-toolbar-ltr"><div class="fc-toolbar-chunk"><div class="fc-button-group"><button type="button" title="Previous month" aria-pressed="false" class="fc-prev-button fc-button fc-button-primary"><span class="fc-icon fc-icon-chevron-left"></span></button><button type="button" title="Next month" aria-pressed="false" class="fc-next-button fc-button fc-button-primary"><span class="fc-icon fc-icon-chevron-right"></span></button></div></div><div class="fc-toolbar-chunk"><h2 class="fc-toolbar-title" id="fc-dom-1">December 2026</h2></div><div class="fc-toolbar-chunk"></div></div><div aria-labelledby="fc-dom-1" class="fc-view-harness fc-view-harness-passive"><div class="fc-daygrid fc-dayGridMonth-view fc-view"><table role="grid" class="fc-scrollgrid "><thead role="rowgroup"><tr role="presentation" class="fc-scrollgrid-section fc-scrollgrid-section-header  fc-scrollgrid-section-sticky"><th role="presentation"><div class="fc-scroller-harness"><div class="fc-scroller" style="overflow: visible;"><table role="presentation" class="fc-col-header " style="width: 863px;"><colgroup></colgroup><thead role="presentation"><tr role="row"><th role="columnheader" class="fc-col-header-cell fc-day fc-day-sun"><div class="fc-scrollgrid-sync-inner"><a aria-label="Sunday" class="fc-col-header-cell-cushion ">Sun</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-mon"><div class="fc-scrollgrid-sync-inner"><a aria-label="Monday" class="fc-col-header-cell-cushion ">Mon</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-tue"><div class="fc-scrollgrid-sync-inner"><a aria-label="Tuesday" class="fc-col-header-cell-cushion ">Tue</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-wed"><div class="fc-scrollgrid-sync-inner"><a aria-label="Wednesday" class="fc-col-header-cell-cushion ">Wed</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-thu"><div class="fc-scrollgrid-sync-inner"><a aria-label="Thursday" class="fc-col-header-cell-cushion ">Thu</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-fri"><div class="fc-scrollgrid-sync-inner"><a aria-label="Friday" class="fc-col-header-cell-cushion ">Fri</a></div></th><th role="columnheader" class="fc-col-header-cell fc-day fc-day-sat"><div class="fc-scrollgrid-sync-inner"><a aria-label="Saturday" class="fc-col-header-cell-cushion ">Sat</a></div></th></tr></thead></table></div></div></th></tr></thead><tbody role="rowgroup"><tr role="presentation" class="fc-scrollgrid-section fc-scrollgrid-section-body "><td role="presentation"><div class="fc-scroller-harness"><div class="fc-scroller" style="overflow: visible;"><div class="fc-daygrid-body fc-daygrid-body-unbalanced fc-daygrid-body-natural" style="width: 863px;"><table role="presentation" class="fc-scrollgrid-sync-table" style="width: 863px;"><colgroup></colgroup><tbody role="presentation"><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-past fc-day-other" data-date="2026-11-29" aria-labelledby="fc-dom-2"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-2" class="fc-daygrid-day-number" aria-label="November 29, 2026">29</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-past fc-day-other" data-date="2026-11-30" aria-labelledby="fc-dom-4"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-4" class="fc-daygrid-day-number" aria-label="November 30, 2026">30</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-01" aria-labelledby="fc-dom-6"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-6" class="fc-daygrid-day-number" aria-label="December 1, 2026">1</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-02" aria-labelledby="fc-dom-8"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-8" class="fc-daygrid-day-number" aria-label="December 2, 2026">2</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-03" aria-labelledby="fc-dom-10"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-10" class="fc-daygrid-day-number" aria-label="December 3, 2026">3</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-04" aria-labelledby="fc-dom-12"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-12" class="fc-daygrid-day-number" aria-label="December 4, 2026">4</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-05" aria-labelledby="fc-dom-14"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-14" class="fc-daygrid-day-number" aria-label="December 5, 2026">5</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-06" aria-labelledby="fc-dom-16"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-16" class="fc-daygrid-day-number" aria-label="December 6, 2026">6</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-07" aria-labelledby="fc-dom-18"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-18" class="fc-daygrid-day-number" aria-label="December 7, 2026">7</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-08" aria-labelledby="fc-dom-20"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-20" class="fc-daygrid-day-number" aria-label="December 8, 2026">8</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-09" aria-labelledby="fc-dom-22"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-22" class="fc-daygrid-day-number" aria-label="December 9, 2026">9</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-10" aria-labelledby="fc-dom-24"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-24" class="fc-daygrid-day-number" aria-label="December 10, 2026">10</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-11" aria-labelledby="fc-dom-26"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-26" class="fc-daygrid-day-number" aria-label="December 11, 2026">11</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-12" aria-labelledby="fc-dom-28"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-28" class="fc-daygrid-day-number" aria-label="December 12, 2026">12</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-13" aria-labelledby="fc-dom-30"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-30" class="fc-daygrid-day-number" aria-label="December 13, 2026">13</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-14" aria-labelledby="fc-dom-32"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-32" class="fc-daygrid-day-number" aria-label="December 14, 2026">14</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-15" aria-labelledby="fc-dom-34"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-34" class="fc-daygrid-day-number" aria-label="December 15, 2026">15</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-16" aria-labelledby="fc-dom-36"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-36" class="fc-daygrid-day-number" aria-label="December 16, 2026">16</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-17" aria-labelledby="fc-dom-38"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-38" class="fc-daygrid-day-number" aria-label="December 17, 2026">17</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-18" aria-labelledby="fc-dom-40"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-40" class="fc-daygrid-day-number" aria-label="December 18, 2026">18</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-19" aria-labelledby="fc-dom-42"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-42" class="fc-daygrid-day-number" aria-label="December 19, 2026">19</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-20" aria-labelledby="fc-dom-44"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-44" class="fc-daygrid-day-number" aria-label="December 20, 2026">20</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-21" aria-labelledby="fc-dom-46"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-46" class="fc-daygrid-day-number" aria-label="December 21, 2026">21</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-22" aria-labelledby="fc-dom-48"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-48" class="fc-daygrid-day-number" aria-label="December 22, 2026">22</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-23" aria-labelledby="fc-dom-50"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-50" class="fc-daygrid-day-number" aria-label="December 23, 2026">23</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-24" aria-labelledby="fc-dom-52"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-52" class="fc-daygrid-day-number" aria-label="December 24, 2026">24</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-25" aria-labelledby="fc-dom-54"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-54" class="fc-daygrid-day-number" aria-label="December 25, 2026">25</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-26" aria-labelledby="fc-dom-56"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-56" class="fc-daygrid-day-number" aria-label="December 26, 2026">26</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-27" aria-labelledby="fc-dom-58"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-58" class="fc-daygrid-day-number" aria-label="December 27, 2026">27</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-28" aria-labelledby="fc-dom-60"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-60" class="fc-daygrid-day-number" aria-label="December 28, 2026">28</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-today " data-date="2026-12-29" aria-labelledby="fc-dom-62"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-62" class="fc-daygrid-day-number" aria-label="December 29, 2026">29</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-future" data-date="2026-12-30" aria-labelledby="fc-dom-64"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-64" class="fc-daygrid-day-number" aria-label="December 30, 2026">30</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-future" data-date="2026-12-31" aria-labelledby="fc-dom-66"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-66" class="fc-daygrid-day-number" aria-label="December 31, 2026">31</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-future fc-day-other" data-date="2027-01-01" aria-labelledby="fc-dom-68"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-68" class="fc-daygrid-day-number" aria-label="January 1, 2027">1</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-future fc-day-other" data-date="2027-01-02" aria-labelledby="fc-dom-70"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-70" class="fc-daygrid-day-number" aria-label="January 2, 2027">2</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr role="row"><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sun fc-day-future fc-day-other" data-date="2027-01-03" aria-labelledby="fc-dom-72"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-72" class="fc-daygrid-day-number" aria-label="January 3, 2027">3</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-mon fc-day-future fc-day-other" data-date="2027-01-04" aria-labelledby="fc-dom-74"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-74" class="fc-daygrid-day-number" aria-label="January 4, 2027">4</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-tue fc-day-future fc-day-other" data-date="2027-01-05" aria-labelledby="fc-dom-76"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-76" class="fc-daygrid-day-number" aria-label="January 5, 2027">5</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-wed fc-day-future fc-day-other" data-date="2027-01-06" aria-labelledby="fc-dom-78"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-78" class="fc-daygrid-day-number" aria-label="January 6, 2027">6</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-thu fc-day-future fc-day-other" data-date="2027-01-07" aria-labelledby="fc-dom-80"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-80" class="fc-daygrid-day-number" aria-label="January 7, 2027">7</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-fri fc-day-future fc-day-other" data-date="2027-01-08" aria-labelledby="fc-dom-82"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-82" class="fc-daygrid-day-number" aria-label="January 8, 2027">8</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td role="gridcell" class="fc-daygrid-day fc-day fc-day-sat fc-day-future fc-day-other" data-date="2027-01-09" aria-labelledby="fc-dom-84"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a id="fc-dom-84" class="fc-daygrid-day-number" aria-label="January 9, 2027">9</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr></tbody></table></div></div></div></td></tr></tbody></table></div></div></div>
+        </div>
+    </div>
+
+    <!-- Key Dates Section -->
+    <div class="bg-white rounded-xl shadow-sm mb-6">
+        <div class="p-6">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4">Key Academic Dates</h2>
+            <div id="keyDatesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="col-span-full p-4 text-center text-slate-500">
+                                <i class="material-icons text-2xl mb-2">event_busy</i>
+                                <p>No events found for the selected filters.</p>
+                            </div>
+                        </div>
+        </div>
+    </div>
+</div>
+
+<!-- Event Details Modal -->
+<div id="eventModal" class="hidden fixed inset-0 bg-slate-900 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-full max-w-md shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center border-b pb-3">
+            <h3 id="eventTitle" class="text-lg font-medium text-slate-900">Event Title</h3>
+            <button id="closeEventModal" class="text-slate-400 hover:text-slate-500">
+                <i class="material-icons">close</i>
+            </button>
+        </div>
+        <div class="mt-4">
+            <div id="eventIcon" class="bg-slate-100 h-12 w-12 rounded-full flex items-center justify-center mb-4 mx-auto">
+                <i class="material-icons text-2xl">event</i>
+            </div>
+            
+            <div id="eventDateTime" class="flex items-center justify-center text-sm text-slate-500 mb-4">
+                <i class="material-icons text-sm mr-1">schedule</i>
+                <span>Date and time</span>
+            </div>
+            
+            <div id="eventDescription" class="text-sm text-slate-600 mb-4 border-b pb-4">
+                Event description will appear here.
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div id="eventLocation" class="flex items-start">
+                    <i class="material-icons text-sm mr-1 text-slate-400">place</i>
+                    <span class="text-slate-600">Location</span>
+                </div>
+                <div id="eventContact" class="flex items-start">
+                    <i class="material-icons text-sm mr-1 text-slate-400">person</i>
+                    <span class="text-slate-600">Contact</span>
+                </div>
+                <div id="eventType" class="flex items-start">
+                    <i class="material-icons text-sm mr-1 text-slate-400">label</i>
+                    <span class="text-slate-600">Type</span>
+                </div>
+                <div id="eventEmail" class="flex items-start">
+                    <i class="material-icons text-sm mr-1 text-slate-400">email</i>
+                    <span class="text-slate-600">Email</span>
+                </div>
+            </div>
+            
+            <div id="eventAppliesTo" class="mt-4 text-xs text-slate-500 italic">
+                This event applies to all students.
+            </div>
+        </div>
+    </div>
+</div>
+
+
+                    <style>
+    [id^="toast-"] {
+        transition: opacity 0.3s ease-in-out;
+    }
+
+</style>
+
+
+
+                    <div id="appConfirmModal" class="hidden fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle">
+    <div id="appConfirmBackdrop" class="fixed inset-0 bg-black bg-opacity-50"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-4">
+        <div class="relative bg-white rounded-xl shadow-2xl w-full max-w-md border border-gray-200">
+            <div id="appConfirmHeader" class="bg-amber-500 text-white px-5 py-3 rounded-t-xl flex items-center">
+                <i id="appConfirmIcon" class="material-icons mr-2">warning</i>
+                <span id="appConfirmTitle" class="font-semibold">Please confirm</span>
+            </div>
+            <div class="p-5">
+                <p id="appConfirmMsg" class="text-gray-700 text-sm">Are you sure?</p>
+                <div class="flex justify-end gap-2 mt-6">
+                    <button type="button" id="appConfirmCancel" class="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="button" id="appConfirmOk" class="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm hover:bg-primary-700 transition-colors">
+                        Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                </div>
+
+                <!-- Footer -->
+                <footer b-ueyzdzknzw="" class="bg-white border-t border-slate-200 px-6 py-4 mt-auto">
+                    <div b-ueyzdzknzw="" class="flex flex-col md:flex-row justify-between items-center">
+                        <div b-ueyzdzknzw="" class="text-sm text-slate-500">
+                            © 2026 eCampus. All rights reserved.
+                        </div>
+                        <div b-ueyzdzknzw="" class="text-sm text-slate-500 mt-2 md:mt-0">
+                            Version 1.0.0
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill-formula@1.0.0/dist/formula.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.tailwindcss.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@5.0.3"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.8/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.8/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.8/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="js/attr-json.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      (function(){
+        const s = window.EduAuth && window.EduAuth.getSession ? window.EduAuth.getSession() : null;
+        if(!s){ window.location.href = 'index.html'; return; }
+        document.querySelectorAll('[data-local-logout="1"]').forEach(a=>{ a.addEventListener('click', function(e){ e.preventDefault(); window.EduAuth.logout(); }); });
+      })();
+      function toggleDropdown(){ const el=document.getElementById('userDropdown'); if(el) el.classList.toggle('hidden'); }
+      document.addEventListener('click', function(e){ const btn=e.target.closest('button[onclick="toggleDropdown()"]'); const dd=document.getElementById('userDropdown'); if(!dd) return; if(btn) return; if(!e.target.closest('#userDropdown')) dd.classList.add('hidden'); });
+      document.addEventListener('DOMContentLoaded', function(){ const mobile=document.getElementById('mobile-menu'); const sidebar=document.getElementById('sidebar'); if(mobile&&sidebar){ mobile.addEventListener('click', ()=> sidebar.classList.toggle('-translate-x-full')); } });
+    </script>
+
+</body>
+</html>
