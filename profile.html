@@ -781,5 +781,92 @@ CK                        </div>
       document.addEventListener('DOMContentLoaded', function(){ const mobile=document.getElementById('mobile-menu'); const sidebar=document.getElementById('sidebar'); if(mobile&&sidebar){ mobile.addEventListener('click', ()=> sidebar.classList.toggle('-translate-x-full')); } });
     </script>
 
+
+<script>
+(async function(){
+  const session = window.EduAuth && window.EduAuth.getSession();
+  if(!session) return;
+  const client = window.EduAuth.getClient();
+  const main = document.querySelector('main');
+  const contentArea = main ? (main.querySelector('.p-2') || main) : null;
+  if(!contentArea) return;
+  contentArea.innerHTML = '<div class="p-6"><div class="bg-white rounded-xl border border-slate-200 p-6 text-slate-500">Loading profile...</div></div>';
+  try {
+    const { data: profile, error } = await client.rpc('app_get_profile', { p_user_id: session.id });
+    if (error) throw error;
+    const p = profile || session;
+    const photo = p.photo_url || '';
+    const initials = (p.name||p.email||'U').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+    contentArea.innerHTML = `
+      <div class="p-6 bg-slate-50 min-h-screen">
+        <div class="flex items-center gap-2 mb-6"><i class="material-icons text-3xl text-slate-800">person</i><h1 class="text-2xl font-bold text-slate-800">My Profile</h1></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <div class="flex flex-col items-center text-center">
+              <div class="h-32 w-32 rounded-full bg-slate-200 overflow-hidden border-4 border-slate-200 mb-4 flex items-center justify-center">
+                ${photo ? `<img id="profilePhoto" src="${photo}" class="h-full w-full object-cover" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='flex'"><div id="photoFallback" style="display:none" class="h-full w-full items-center justify-center text-2xl font-bold text-slate-500 bg-primary-100">${initials}</div>` : `<div id="photoFallback" class="h-full w-full flex items-center justify-center text-2xl font-bold text-slate-500 bg-primary-100">${initials}</div>`}
+              </div>
+              <h2 class="text-lg font-semibold text-slate-800">${p.name||''}</h2>
+              <p class="text-sm text-slate-500">${p.email||''}</p>
+              <p class="text-xs text-slate-400 mt-1">${p.student_id||''} · <span class="capitalize">${p.role||''}</span></p>
+              <div class="mt-4 w-full">
+                <label class="block text-sm font-medium text-slate-700 mb-2">Change Profile Picture</label>
+                <input id="photoInput" type="file" accept="image/*" class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100" />
+                <button id="uploadPhotoBtn" class="mt-3 w-full px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Upload Photo</button>
+                <p id="photoMsg" class="text-sm mt-2"></p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+            <h3 class="text-base font-semibold text-slate-800 mb-4">Profile Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label><input id="pName" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" value="${(p.name||'').replace(/"/g,'&quot;')}"></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Phone</label><input id="pPhone" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" value="${(p.phone||'').replace(/"/g,'&quot;')}"></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Email</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.email||'').replace(/"/g,'&quot;')}" disabled></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Student ID</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.student_id||'').replace(/"/g,'&quot;')}" disabled></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Programme</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.programme||'').replace(/"/g,'&quot;')}" disabled></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">School</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.school_name||'').replace(/"/g,'&quot;')}" disabled></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Academic Level</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.academic_level||'').replace(/"/g,'&quot;')}" disabled></div>
+              <div><label class="block text-sm font-medium text-slate-700 mb-1">Nationality</label><input class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm bg-slate-50" value="${(p.nationality||'').replace(/"/g,'&quot;')}" disabled></div>
+            </div>
+            <div class="mt-5 flex items-center gap-3">
+              <button id="saveProfileBtn" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Save Profile</button>
+              <span id="profileMsg" class="text-sm"></span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById('saveProfileBtn').addEventListener('click', async ()=>{
+      const msg=document.getElementById('profileMsg'); msg.textContent='Saving...'; msg.className='text-sm text-slate-500';
+      const { data, error } = await client.rpc('app_update_profile', { p_user_id: session.id, p_name: document.getElementById('pName').value.trim(), p_phone: document.getElementById('pPhone').value.trim(), p_photo_url: null });
+      if(error){ msg.textContent='Error: '+error.message; msg.className='text-sm text-red-600'; return; }
+      // update local session name
+      const s = window.EduAuth.getSession(); if(s){ s.name = document.getElementById('pName').value.trim() || s.name; localStorage.setItem('academix_session', JSON.stringify(s)); }
+      msg.textContent='Profile saved.'; msg.className='text-sm text-green-700';
+    });
+
+    document.getElementById('uploadPhotoBtn').addEventListener('click', async ()=>{
+      const msg=document.getElementById('photoMsg'); msg.className='text-sm mt-2 text-slate-500';
+      const file = document.getElementById('photoInput').files[0];
+      if(!file){ msg.textContent='Select an image first.'; msg.className='text-sm mt-2 text-red-600'; return; }
+      msg.textContent='Uploading...';
+      const ext = (file.name.split('.').pop()||'jpg').toLowerCase();
+      const path = `${session.id}/${Date.now()}.${ext}`;
+      const { error: upErr } = await client.storage.from('avatars').upload(path, file, { upsert: true, contentType: file.type });
+      if(upErr){ msg.textContent='Upload failed: '+upErr.message; msg.className='text-sm mt-2 text-red-600'; return; }
+      const { data: pub } = client.storage.from('avatars').getPublicUrl(path);
+      const photoUrl = pub.publicUrl;
+      const { error: saveErr } = await client.rpc('app_update_profile', { p_user_id: session.id, p_name: null, p_phone: null, p_photo_url: photoUrl });
+      if(saveErr){ msg.textContent='Saved upload but profile update failed: '+saveErr.message; msg.className='text-sm mt-2 text-red-600'; return; }
+      const s = window.EduAuth.getSession(); if(s){ s.photo_url = photoUrl; localStorage.setItem('academix_session', JSON.stringify(s)); }
+      msg.textContent='Photo updated.'; msg.className='text-sm mt-2 text-green-700';
+      const img = document.getElementById('profilePhoto');
+      if(img){ img.src = photoUrl; img.style.display='block'; const fb=document.getElementById('photoFallback'); if(fb) fb.style.display='none'; }
+      else { location.reload(); }
+    });
+  } catch(e){ console.error(e); contentArea.innerHTML = '<div class="p-6"><div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">Failed to load profile.</div></div>'; }
+})();
+</script>
 </body>
 </html>

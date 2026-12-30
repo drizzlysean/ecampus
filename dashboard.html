@@ -769,5 +769,59 @@
       document.addEventListener('DOMContentLoaded', function(){ const mobile=document.getElementById('mobile-menu'); const sidebar=document.getElementById('sidebar'); if(mobile&&sidebar){ mobile.addEventListener('click', ()=> sidebar.classList.toggle('-translate-x-full')); } });
     </script>
     <script src="js/student_dashboard.js"></script>
+
+<script>
+(async function(){
+  const session = window.EduAuth && window.EduAuth.getSession();
+  if(!session) return;
+  const client = window.EduAuth.getClient();
+  try {
+    const [{data:profile},{data:finance},{data:settings}] = await Promise.all([
+      client.rpc('app_get_profile',{p_user_id: session.id}),
+      client.rpc('app_get_finance',{p_user_id: session.id}),
+      client.rpc('app_get_academic_settings')
+    ]);
+    const p = profile || session;
+    const rows = finance || [];
+    const bal = rows.reduce((a,r)=>a+Number(r.balance||0),0);
+    const setText = (label, value) => {
+      const all = Array.from(document.querySelectorAll('p,div,span,h2'));
+      const labelEl = all.find(el => el.textContent.trim() === label);
+      if(labelEl){
+        const val = labelEl.parentElement.querySelector('.font-semibold, .text-2xl');
+        if(val) val.textContent = value;
+      }
+    };
+    // name and student id
+    const h2 = Array.from(document.querySelectorAll('h2')).find(h=>h.textContent.includes('Calvin') || h.classList.contains('text-2xl'));
+    if(h2 && p.name) h2.textContent = p.name;
+    const idLine = Array.from(document.querySelectorAll('p')).find(el=>el.textContent.trim().match(/^\d{7,}$/));
+    if(idLine && (p.student_id||p.studentId)) idLine.textContent = p.student_id || p.studentId;
+    setText('Programme', p.programme || '');
+    setText('School', p.school_name || '');
+    setText('Academic Level', p.academic_level || '');
+    setText('Current CGPA', (Number(p.cgpa||0).toFixed(2)) + ' / 4.00');
+    setText('Outstanding Balance', 'K ' + bal.toFixed(2));
+    setText('Nationality', p.nationality || '');
+    setText('Student Sponsor', p.sponsor || '');
+    setText('Accommodation', p.accommodation || '');
+    setText('Remark', p.remark || '');
+    if(settings){
+      setText('Academic Session', settings.academic_year || '');
+    }
+    // balance color cue
+    const balLabel = Array.from(document.querySelectorAll('p')).find(el=>el.textContent.trim()==='Outstanding Balance');
+    if(balLabel){ const v = balLabel.parentElement.querySelector('.font-semibold'); if(v){ v.classList.toggle('text-red-600', bal>0); v.classList.toggle('text-green-700', bal<=0); } }
+    // photo
+    if(p.photo_url){
+      const img = document.querySelector('img[alt=""], img.object-cover');
+      if(img) img.src = p.photo_url;
+    }
+    // update topbar avatar/name
+    const nameEls = Array.from(document.querySelectorAll('div')).filter(d=>d.textContent.trim()==='2024062995@edenuniversity.education');
+    nameEls.forEach(el=>{ el.textContent = p.email || p.name || ''; });
+  } catch(e){ console.error('dashboard load', e); }
+})();
+</script>
 </body>
 </html>

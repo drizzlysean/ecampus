@@ -32,6 +32,11 @@
       name: user.name,
       email: user.email,
       studentId: user.student_id,
+      photo_url: user.photo_url || '',
+      programme: user.programme || '',
+      school_name: user.school_name || '',
+      academic_level: user.academic_level || '',
+      cgpa: user.cgpa || 0,
       loginAt: new Date().toISOString()
     };
     localStorage.setItem(SESSION_KEY, JSON.stringify(session));

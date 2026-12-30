@@ -705,5 +705,82 @@
       document.addEventListener('DOMContentLoaded', function(){ const mobile=document.getElementById('mobile-menu'); const sidebar=document.getElementById('sidebar'); if(mobile&&sidebar){ mobile.addEventListener('click', ()=> sidebar.classList.toggle('-translate-x-full')); } });
     </script>
 
+
+<script>
+(async function(){
+  const session = window.EduAuth && window.EduAuth.getSession();
+  if(!session) return;
+  const client = window.EduAuth.getClient();
+  const main = document.querySelector('main .p-2, main .flex-1, main');
+  if(!main) return;
+  // show loading
+  const wrap = document.createElement('div');
+  wrap.className = 'p-4';
+  wrap.innerHTML = '<div class="bg-white rounded-xl border border-slate-200 p-6 text-slate-500">Loading results...</div>';
+  // replace main content area
+  const contentArea = main.querySelector('.p-2') || main;
+  contentArea.innerHTML = '';
+  contentArea.appendChild(wrap);
+  try {
+    const { data, error } = await client.rpc('app_get_results', { p_user_id: session.id });
+    if (error) throw error;
+    if (!data.allowed) {
+      contentArea.innerHTML = `
+        <div class="min-h-[60vh] flex items-center justify-center p-6">
+          <div class="max-w-xl w-full bg-white rounded-2xl border border-red-200 shadow-sm overflow-hidden">
+            <div class="bg-red-600 px-6 py-4 flex items-center text-white">
+              <i class="material-icons mr-3">lock</i>
+              <div>
+                <h2 class="text-lg font-semibold">Results Access Restricted</h2>
+                <p class="text-red-100 text-sm">Outstanding fee balance</p>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="bg-red-50 border border-red-100 rounded-lg p-4 mb-4">
+                <p class="text-sm text-red-800">${data.message || 'You cannot access your results because you have an outstanding balance. Please complete your fees to view results.'}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-50 rounded-lg p-3"><div class="text-slate-500">Academic Year</div><div class="font-semibold text-slate-800">${data.academic_year || ''}</div></div>
+                <div class="bg-slate-50 rounded-lg p-3"><div class="text-slate-500">Semester</div><div class="font-semibold text-slate-800">${data.semester || ''}</div></div>
+                <div class="bg-slate-50 rounded-lg p-3"><div class="text-slate-500">Outstanding Balance</div><div class="font-semibold text-red-600">K ${Number(data.balance||0).toFixed(2)}</div></div>
+                <div class="bg-slate-50 rounded-lg p-3"><div class="text-slate-500">Action Required</div><div class="font-semibold text-slate-800">Complete fee payment</div></div>
+              </div>
+              <div class="mt-5 flex gap-3">
+                <a href="finance.html" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium"><i class="material-icons text-sm mr-2">account_balance_wallet</i>Go to Finance</a>
+                <a href="dashboard.html" class="inline-flex items-center px-4 py-2.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium">Back to Dashboard</a>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      return;
+    }
+    const rows = data.results || [];
+    const rowsHtml = rows.length ? rows.map(r=>`
+      <tr class="border-b last:border-0">
+        <td class="py-3 pr-4">${r.course_code||''}</td>
+        <td class="py-3 pr-4">${r.course_name||''}</td>
+        <td class="py-3 pr-4">${r.score ?? ''}</td>
+        <td class="py-3 pr-4 font-medium">${r.grade||''}</td>
+      </tr>`).join('') : '<tr><td class="py-4 text-slate-500" colspan="4">No results found for the current semester.</td></tr>';
+    contentArea.innerHTML = `
+      <div class="p-6 bg-slate-50 min-h-screen">
+        <div class="flex items-center gap-2 mb-6"><i class="material-icons text-3xl text-slate-800">assessment</i><h1 class="text-2xl font-bold text-slate-800">Academic Results</h1></div>
+        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 text-sm text-green-800">Fees cleared for ${data.semester || ''} (${data.academic_year || ''}). Balance: K ${Number(data.balance||0).toFixed(2)}.</div>
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200"><h2 class="font-semibold text-slate-800">Results - ${data.semester || ''} (${data.academic_year || ''})</h2></div>
+          <div class="overflow-x-auto p-4">
+            <table class="min-w-full text-sm">
+              <thead><tr class="text-left text-slate-500 border-b"><th class="py-2 pr-4">Course Code</th><th class="py-2 pr-4">Course Name</th><th class="py-2 pr-4">Score</th><th class="py-2 pr-4">Grade</th></tr></thead>
+              <tbody class="text-slate-700">${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+  } catch (e) {
+    console.error(e);
+    contentArea.innerHTML = `<div class="p-6"><div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700 text-sm">Failed to load results. Please try again.</div></div>`;
+  }
+})();
+</script>
 </body>
 </html>

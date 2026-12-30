@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -16,10 +16,7 @@
     <aside class="w-64 bg-primary-900 text-white flex flex-col">
       <div class="px-4 py-5 border-b border-primary-800 flex items-center">
         <img src="images/institution-logo.png" alt="Eden University Logo" class="h-10 mr-3">
-        <div>
-          <div class="text-sm font-semibold">Eden University</div>
-          <div class="text-xs text-primary-200">AcademiX Admin</div>
-        </div>
+        <div><div class="text-sm font-semibold">Eden University</div><div class="text-xs text-primary-200">AcademiX Admin</div></div>
       </div>
       <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
         <a href="admin.html" class="flex items-center px-3 py-2 rounded-lg bg-primary-800 text-white"><i class="material-icons text-base mr-3">admin_panel_settings</i>Admin</a>
@@ -31,73 +28,74 @@
     </aside>
     <main class="flex-1">
       <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-        <div>
-          <h1 class="text-xl font-semibold text-slate-800">Admin Panel</h1>
-          <p class="text-sm text-slate-500">RBAC user management (Supabase)</p>
-        </div>
-        <div class="text-right">
-          <div id="userName" class="text-sm font-medium text-slate-700"></div>
-          <div class="text-xs text-slate-500">Administrator</div>
-        </div>
+        <div><h1 class="text-xl font-semibold text-slate-800">Admin Panel</h1><p class="text-sm text-slate-500">Manage portal data (Supabase)</p></div>
+        <div class="text-right"><div id="userName" class="text-sm font-medium text-slate-700"></div><div class="text-xs text-slate-500">Administrator</div></div>
       </header>
       <div class="p-6 space-y-6">
+
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="text-base font-semibold text-slate-800 mb-3">Add / Update User</h2>
-          <p class="text-sm text-slate-500 mb-4">Creates or updates an account in the Supabase <code>app_users</code> table. Use this to manage admin/student access.</p>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Name</label>
-              <input id="uName" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" type="text" placeholder="Full name" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Email (login)</label>
-              <input id="uEmail" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" type="text" placeholder="email@example.com" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Student/Admin ID</label>
-              <input id="uStudentId" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" type="text" placeholder="2024061311" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-              <input id="uPassword" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" type="text" placeholder="Set password" />
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
-              <select id="uRole" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm">
-                <option value="student">student</option>
-                <option value="admin">admin</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
-              <select id="uStatus" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm">
-                <option value="active">active</option>
-                <option value="inactive">inactive</option>
-              </select>
-            </div>
+          <h2 class="text-base font-semibold text-slate-800 mb-3">Academic Settings</h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Academic Year</label><input id="setYear" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="2026 - 2027"></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Current Semester</label><input id="setSem" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Semester 2"></div>
+            <div class="flex items-end"><label class="inline-flex items-center text-sm text-slate-700"><input id="setReg" type="checkbox" class="mr-2">Registration Open</label></div>
+            <div class="flex items-end"><label class="inline-flex items-center text-sm text-slate-700"><input id="setResPub" type="checkbox" class="mr-2">Results Published</label></div>
           </div>
-          <div class="mt-4 flex items-center gap-3">
-            <button id="saveUser" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Save User</button>
-            <span id="saveMsg" class="text-sm"></span>
+          <div class="mt-4 flex items-center gap-3"><button id="saveSettings" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Save Settings</button><span id="settingsMsg" class="text-sm"></span></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-semibold text-slate-800 mb-3">Add / Update User (Student/Admin)</h2>
+          <p class="text-sm text-slate-500 mb-4">Creates or updates account in Supabase <code>app_users</code>.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Name</label><input id="uName" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Email (login)</label><input id="uEmail" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Student/Admin ID</label><input id="uStudentId" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Password (leave blank to keep)</label><input id="uPassword" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Role</label><select id="uRole" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm"><option value="student">student</option><option value="admin">admin</option></select></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Status</label><select id="uStatus" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm"><option value="active">active</option><option value="inactive">inactive</option></select></div>
+          </div>
+          <div class="mt-4 flex items-center gap-3"><button id="saveUser" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Save User</button><span id="saveMsg" class="text-sm"></span></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3"><h2 class="text-base font-semibold text-slate-800">Users</h2><button id="refreshUsers" class="text-sm text-primary-700 hover:text-primary-800">Refresh</button></div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full text-sm"><thead><tr class="text-left text-slate-500 border-b"><th class="py-2 pr-4">Name</th><th class="py-2 pr-4">Role</th><th class="py-2 pr-4">Email</th><th class="py-2 pr-4">ID</th><th class="py-2 pr-4">Status</th></tr></thead><tbody id="usersBody" class="text-slate-700"></tbody></table>
           </div>
         </div>
 
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-base font-semibold text-slate-800">Users (from Supabase)</h2>
-            <button id="refreshUsers" class="text-sm text-primary-700 hover:text-primary-800">Refresh</button>
+          <h2 class="text-base font-semibold text-slate-800 mb-3">Finance Management (Fees)</h2>
+          <p class="text-sm text-slate-500 mb-4">Set fees per student. If balance &gt; 0 for the current semester, the student is blocked from viewing results.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Student</label><select id="feeStudent" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm"></select></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Academic Year</label><input id="feeYear" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="2026 - 2027"></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Semester</label><input id="feeSem" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Semester 2"></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Total Fees (K)</label><input id="feeTotal" type="number" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Amount Paid (K)</label><input id="feePaid" type="number" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Notes</label><input id="feeNotes" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Tuition fees" /></div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="min-w-full text-sm">
-              <thead>
-                <tr class="text-left text-slate-500 border-b">
-                  <th class="py-2 pr-4">Name</th><th class="py-2 pr-4">Role</th><th class="py-2 pr-4">Email</th><th class="py-2 pr-4">ID</th><th class="py-2 pr-4">Status</th>
-                </tr>
-              </thead>
-              <tbody id="usersBody" class="text-slate-700"></tbody>
-            </table>
+          <div class="mt-4 flex items-center gap-3"><button id="saveFee" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Save Fee Record</button><span id="feeMsg" class="text-sm"></span></div>
+          <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full text-sm"><thead><tr class="text-left text-slate-500 border-b"><th class="py-2 pr-4">Student</th><th class="py-2 pr-4">Year</th><th class="py-2 pr-4">Semester</th><th class="py-2 pr-4">Total</th><th class="py-2 pr-4">Paid</th><th class="py-2 pr-4">Balance</th></tr></thead><tbody id="feesBody" class="text-slate-700"></tbody></table>
           </div>
         </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-semibold text-slate-800 mb-3">Results Management</h2>
+          <p class="text-sm text-slate-500 mb-4">Add course results for a student. Students only see results when their fee balance for the current semester is cleared.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Student</label><select id="resStudent" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm"></select></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Academic Year</label><input id="resYear" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="2026 - 2027"></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Semester</label><input id="resSem" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Semester 2"></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Course Code</label><input id="resCode" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Course Name</label><input id="resName" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" /></div>
+            <div><label class="block text-sm font-medium text-slate-700 mb-1">Score / Grade</label><div class="flex gap-2"><input id="resScore" type="number" class="block w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Score"><input id="resGrade" class="block w-28 px-3 py-2.5 border border-slate-200 rounded-lg text-sm" placeholder="Grade"></div></div>
+          </div>
+          <div class="mt-4 flex items-center gap-3"><button id="saveResult" class="px-4 py-2.5 rounded-lg bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium">Add Result</button><span id="resMsg" class="text-sm"></span></div>
+        </div>
+
       </div>
     </main>
   </div>
@@ -107,48 +105,62 @@
   <script>
     const session = window.EduAuth.requireAuth(['admin']);
     if (session) { document.getElementById('userName').textContent = session.name || session.email; }
+    const client = window.EduAuth.getClient();
 
-    async function renderUsers() {
-      const client = window.EduAuth.getClient();
-      const tbody = document.getElementById('usersBody');
-      tbody.innerHTML = '<tr><td class="py-2 text-slate-500" colspan="5">Loading...</td></tr>';
-      const { data, error } = await client.rpc('app_list_users');
-      if (error) { tbody.innerHTML = '<tr><td class="py-2 text-red-600" colspan="5">Failed to load users: '+error.message+'</td></tr>'; return; }
-      const users = data || [];
-      if (!users.length) { tbody.innerHTML = '<tr><td class="py-2 text-slate-500" colspan="5">No users found.</td></tr>'; return; }
-      tbody.innerHTML = users.map(u => `<tr class="border-b last:border-0">
-        <td class="py-2 pr-4">${u.name || ''}</td>
-        <td class="py-2 pr-4 capitalize">${u.role || ''}</td>
-        <td class="py-2 pr-4">${u.email || ''}</td>
-        <td class="py-2 pr-4">${u.student_id || ''}</td>
-        <td class="py-2 pr-4">${u.status || ''}</td>
-      </tr>`).join('');
+    async function loadSettings(){
+      const {data} = await client.rpc('app_get_academic_settings');
+      if(data){ document.getElementById('setYear').value=data.academic_year||''; document.getElementById('setSem').value=data.current_semester||''; document.getElementById('setReg').checked=!!data.registration_open; document.getElementById('setResPub').checked=!!data.results_published; document.getElementById('feeYear').value=data.academic_year||''; document.getElementById('feeSem').value=data.current_semester||''; document.getElementById('resYear').value=data.academic_year||''; document.getElementById('resSem').value=data.current_semester||''; }
+    }
+    async function renderUsers(){
+      const tbody=document.getElementById('usersBody'); tbody.innerHTML='<tr><td class="py-2 text-slate-500" colspan="5">Loading...</td></tr>';
+      const {data,error}=await client.rpc('app_list_users');
+      if(error){ tbody.innerHTML='<tr><td class="py-2 text-red-600" colspan="5">'+error.message+'</td></tr>'; return; }
+      const users=data||[]; window.__users=users;
+      tbody.innerHTML=users.map(u=>`<tr class="border-b last:border-0"><td class="py-2 pr-4">${u.name||''}</td><td class="py-2 pr-4 capitalize">${u.role||''}</td><td class="py-2 pr-4">${u.email||''}</td><td class="py-2 pr-4">${u.student_id||''}</td><td class="py-2 pr-4">${u.status||''}</td></tr>`).join('') || '<tr><td class="py-2 text-slate-500" colspan="5">No users found.</td></tr>';
+      const opts = users.map(u=>`<option value="${u.id}">${u.name||u.email} (${u.student_id||u.role})</option>`).join('');
+      document.getElementById('feeStudent').innerHTML = '<option value="">Select student</option>' + opts;
+      document.getElementById('resStudent').innerHTML = '<option value="">Select student</option>' + opts;
+    }
+    async function renderFees(){
+      const tbody=document.getElementById('feesBody'); tbody.innerHTML='<tr><td class="py-2 text-slate-500" colspan="6">Loading...</td></tr>';
+      const {data,error}=await client.rpc('admin_list_fees');
+      if(error){ tbody.innerHTML='<tr><td class="py-2 text-red-600" colspan="6">'+error.message+'</td></tr>'; return; }
+      const rows=data||[];
+      tbody.innerHTML=rows.map(r=>`<tr class="border-b last:border-0"><td class="py-2 pr-4">${r.name||''}</td><td class="py-2 pr-4">${r.academic_year||''}</td><td class="py-2 pr-4">${r.semester||''}</td><td class="py-2 pr-4">K ${Number(r.total_fees||0).toFixed(2)}</td><td class="py-2 pr-4">K ${Number(r.amount_paid||0).toFixed(2)}</td><td class="py-2 pr-4 font-medium ${Number(r.balance||0)>0?'text-red-600':'text-green-700'}">K ${Number(r.balance||0).toFixed(2)}</td></tr>`).join('') || '<tr><td class="py-2 text-slate-500" colspan="6">No fee records.</td></tr>';
     }
 
-    document.getElementById('saveUser').addEventListener('click', async function(){
-      const msg = document.getElementById('saveMsg');
-      msg.textContent = 'Saving...'; msg.className = 'text-sm text-slate-500';
-      const payload = {
-        p_name: document.getElementById('uName').value.trim(),
-        p_email: document.getElementById('uEmail').value.trim(),
-        p_student_id: document.getElementById('uStudentId').value.trim(),
-        p_password: document.getElementById('uPassword').value,
-        p_role: document.getElementById('uRole').value,
-        p_status: document.getElementById('uStatus').value
-      };
-      if (!payload.p_email || !payload.p_name) { msg.textContent = 'Name and email are required.'; msg.className='text-sm text-red-600'; return; }
-      const client = window.EduAuth.getClient();
-      const { error } = await client.rpc('app_upsert_user', payload);
-      if (error) { msg.textContent = 'Error: ' + error.message; msg.className='text-sm text-red-600'; return; }
-      msg.textContent = 'Saved.'; msg.className='text-sm text-green-700';
-      document.getElementById('uPassword').value = '';
-      renderUsers();
-      setTimeout(()=> msg.textContent = '', 2500);
+    document.getElementById('saveSettings').addEventListener('click', async ()=>{
+      const msg=document.getElementById('settingsMsg'); msg.textContent='Saving...'; msg.className='text-sm text-slate-500';
+      const {error}=await client.rpc('admin_save_academic_settings',{p_year:document.getElementById('setYear').value.trim(), p_semester:document.getElementById('setSem').value.trim(), p_registration_open:document.getElementById('setReg').checked, p_results_published:document.getElementById('setResPub').checked});
+      msg.textContent = error ? ('Error: '+error.message) : 'Saved.'; msg.className = 'text-sm ' + (error?'text-red-600':'text-green-700');
+    });
+    document.getElementById('saveUser').addEventListener('click', async ()=>{
+      const msg=document.getElementById('saveMsg'); msg.textContent='Saving...'; msg.className='text-sm text-slate-500';
+      const payload={p_name:document.getElementById('uName').value.trim(), p_email:document.getElementById('uEmail').value.trim(), p_student_id:document.getElementById('uStudentId').value.trim(), p_password:document.getElementById('uPassword').value, p_role:document.getElementById('uRole').value, p_status:document.getElementById('uStatus').value};
+      if(!payload.p_email||!payload.p_name){ msg.textContent='Name and email are required.'; msg.className='text-sm text-red-600'; return; }
+      const {error}=await client.rpc('app_upsert_user', payload);
+      msg.textContent = error ? ('Error: '+error.message) : 'Saved.'; msg.className = 'text-sm ' + (error?'text-red-600':'text-green-700');
+      if(!error){ document.getElementById('uPassword').value=''; renderUsers(); }
+    });
+    document.getElementById('saveFee').addEventListener('click', async ()=>{
+      const msg=document.getElementById('feeMsg'); msg.textContent='Saving...'; msg.className='text-sm text-slate-500';
+      const payload={p_user_id:document.getElementById('feeStudent').value, p_year:document.getElementById('feeYear').value.trim(), p_semester:document.getElementById('feeSem').value.trim(), p_total:Number(document.getElementById('feeTotal').value||0), p_paid:Number(document.getElementById('feePaid').value||0), p_notes:document.getElementById('feeNotes').value.trim()};
+      if(!payload.p_user_id){ msg.textContent='Select a student.'; msg.className='text-sm text-red-600'; return; }
+      const {error}=await client.rpc('admin_upsert_fee', payload);
+      msg.textContent = error ? ('Error: '+error.message) : 'Saved.'; msg.className = 'text-sm ' + (error?'text-red-600':'text-green-700');
+      if(!error) renderFees();
+    });
+    document.getElementById('saveResult').addEventListener('click', async ()=>{
+      const msg=document.getElementById('resMsg'); msg.textContent='Saving...'; msg.className='text-sm text-slate-500';
+      const payload={p_user_id:document.getElementById('resStudent').value, p_year:document.getElementById('resYear').value.trim(), p_semester:document.getElementById('resSem').value.trim(), p_code:document.getElementById('resCode').value.trim(), p_name:document.getElementById('resName').value.trim(), p_score:Number(document.getElementById('resScore').value||0), p_grade:document.getElementById('resGrade').value.trim()};
+      if(!payload.p_user_id||!payload.p_code){ msg.textContent='Student and course code are required.'; msg.className='text-sm text-red-600'; return; }
+      const {error}=await client.rpc('admin_upsert_result', payload);
+      msg.textContent = error ? ('Error: '+error.message) : 'Result added.'; msg.className = 'text-sm ' + (error?'text-red-600':'text-green-700');
     });
 
-    document.getElementById('refreshUsers').addEventListener('click', renderUsers);
-    document.getElementById('logoutBtn').addEventListener('click', function(){ window.EduAuth.logout(); });
-    renderUsers();
+    document.getElementById('refreshUsers').addEventListener('click', ()=>{renderUsers(); renderFees();});
+    document.getElementById('logoutBtn').addEventListener('click', ()=>window.EduAuth.logout());
+    loadSettings(); renderUsers(); renderFees();
   </script>
 </body>
 </html>
