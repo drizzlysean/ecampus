@@ -71,5 +71,36 @@
     return [];
   }
 
-  window.EduAuth = { login, logout, getSession, requireAuth, listUsers, getClient };
+  function hydrateUserUI() {
+    const s = getSession();
+    if (!s) return;
+    // Replace placeholder name/email/id text nodes commonly used in captured layout
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const replacements = [
+      ['Student Name', s.name || 'Student'],
+      ['student@edenuniversity.edu.zm', s.email || ''],
+      ['2024062995', s.studentId || s.student_id || '']
+    ];
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      let v = n.nodeValue;
+      if (!v) return;
+      replacements.forEach(([from,to]) => { if (to && v.includes(from)) v = v.replaceAll(from,to); });
+      if (v !== n.nodeValue) n.nodeValue = v;
+    });
+    // avatar initial (small circle with single char/number)
+    document.querySelectorAll('div,span').forEach(el => {
+      if (el.children.length === 0) {
+        const t = el.textContent.trim();
+        if (t === '2' && el.className.includes('rounded-full')) {
+          el.textContent = (s.name || s.email || 'U').trim().charAt(0).toUpperCase();
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydrateUserUI);
+  else hydrateUserUI();
+
+  window.EduAuth = { login, logout, getSession, requireAuth, listUsers, getClient, hydrateUserUI };
 })();

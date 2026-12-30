@@ -306,7 +306,7 @@
                             </div>
                             <div b-ueyzdzknzw="">
                                 <div b-ueyzdzknzw="" class="text-sm font-medium text-white">
-                                    2024062995@edenuniversity.education
+                                    student@edenuniversity.edu.zm
                                 </div>
                                 <div b-ueyzdzknzw="" class="text-xs text-primary-200">
                                     Student
@@ -381,7 +381,7 @@
                                     <!-- User Info -->
                                     <div b-ueyzdzknzw="" class="px-4 py-2 border-b border-slate-100">
                                         <div b-ueyzdzknzw="" class="text-sm font-semibold text-slate-800">
-                                            2024062995@edenuniversity.education
+                                            student@edenuniversity.edu.zm
                                         </div>
                                         <div b-ueyzdzknzw="" class="text-xs text-slate-500">
                                             Student
@@ -431,8 +431,8 @@
                 <!-- Profile Header -->
                 <div class="p-6 flex flex-col md:flex-row justify-between items-center border-b border-slate-200">
                     <div class="text-center md:text-left mb-4 md:mb-0">
-                        <h2 class="text-2xl font-bold text-slate-800">Calvin K Mupazviriwo</h2>
-                        <p class="text-slate-600">2024062995</p>
+                        <h2 class="text-2xl font-bold text-slate-800">Student Name</h2>
+                        <p class="text-slate-600"><span data-student-id>-</span></p>
                     </div>
                     <div class="h-40 w-40 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border-4 border-slate-300 relative">
                             <!-- Loading indicator -->
@@ -440,7 +440,7 @@
                                 <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-400"></div>
                             </div>
                             <!-- Student photo -->
-                            <img src="uploads/student-photos/2024062995.png" class="h-full w-full object-cover transition-opacity duration-300" onload="hidePhotoLoader()" onerror="showDefaultIcon()">
+                            <img src="images/institution-logo.png" class="h-full w-full object-cover transition-opacity duration-300" onload="hidePhotoLoader()" onerror="showDefaultIcon()">
                             <!-- Default icon (hidden initially) -->
                             <div class="h-full w-full flex items-center justify-center absolute inset-0" id="defaultIcon" style="display: none;">
                                 <i class="material-icons text-slate-400 text-6xl">person</i>
@@ -770,6 +770,7 @@
     </script>
     <script src="js/student_dashboard.js"></script>
 
+
 <script>
 (async function(){
   const session = window.EduAuth && window.EduAuth.getSession();
@@ -786,42 +787,39 @@
     const bal = rows.reduce((a,r)=>a+Number(r.balance||0),0);
     const setText = (label, value) => {
       const all = Array.from(document.querySelectorAll('p,div,span,h2'));
-      const labelEl = all.find(el => el.textContent.trim() === label);
+      const labelEl = all.find(el => el.childNodes.length && el.textContent.trim() === label);
       if(labelEl){
         const val = labelEl.parentElement.querySelector('.font-semibold, .text-2xl');
         if(val) val.textContent = value;
       }
     };
-    // name and student id
-    const h2 = Array.from(document.querySelectorAll('h2')).find(h=>h.textContent.includes('Calvin') || h.classList.contains('text-2xl'));
-    if(h2 && p.name) h2.textContent = p.name;
-    const idLine = Array.from(document.querySelectorAll('p')).find(el=>el.textContent.trim().match(/^\d{7,}$/));
-    if(idLine && (p.student_id||p.studentId)) idLine.textContent = p.student_id || p.studentId;
-    setText('Programme', p.programme || '');
-    setText('School', p.school_name || '');
-    setText('Academic Level', p.academic_level || '');
+    const name = p.name || session.name || 'Student';
+    const sid = p.student_id || session.studentId || '-';
+    const h2 = Array.from(document.querySelectorAll('h2')).find(h=>h.textContent.trim()==='Student Name' || h.classList.contains('text-2xl'));
+    if(h2) h2.textContent = name;
+    // student id line
+    Array.from(document.querySelectorAll('p')).forEach(el=>{ if(el.textContent.trim()==='-' && el.closest('.text-center')) el.textContent = sid; });
+    setText('Programme', p.programme || 'Not set');
+    setText('School', p.school_name || 'Not set');
+    setText('Academic Level', p.academic_level || 'Not set');
     setText('Current CGPA', (Number(p.cgpa||0).toFixed(2)) + ' / 4.00');
     setText('Outstanding Balance', 'K ' + bal.toFixed(2));
-    setText('Nationality', p.nationality || '');
-    setText('Student Sponsor', p.sponsor || '');
-    setText('Accommodation', p.accommodation || '');
-    setText('Remark', p.remark || '');
-    if(settings){
-      setText('Academic Session', settings.academic_year || '');
-    }
-    // balance color cue
+    setText('Nationality', p.nationality || 'Not set');
+    setText('Student Sponsor', p.sponsor || 'Not set');
+    setText('Accommodation', p.accommodation || 'Not set');
+    setText('Remark', p.remark || 'No comment added yet');
+    if(settings){ setText('Academic Session', settings.academic_year || ''); }
+    // registration status (based on finance)
+    setText('Registration Status', bal > 0 ? 'Pending - Outstanding fees' : 'Registered');
     const balLabel = Array.from(document.querySelectorAll('p')).find(el=>el.textContent.trim()==='Outstanding Balance');
-    if(balLabel){ const v = balLabel.parentElement.querySelector('.font-semibold'); if(v){ v.classList.toggle('text-red-600', bal>0); v.classList.toggle('text-green-700', bal<=0); } }
-    // photo
+    if(balLabel){ const v = balLabel.parentElement.querySelector('.font-semibold'); if(v){ v.style.color = bal>0 ? '#dc2626' : '#15803d'; } }
     if(p.photo_url){
-      const img = document.querySelector('img[alt=""], img.object-cover');
-      if(img) img.src = p.photo_url;
+      const img = document.querySelector('img.h-full.w-full.object-cover');
+      if(img){ img.src = p.photo_url; img.style.display='block'; }
     }
-    // update topbar avatar/name
-    const nameEls = Array.from(document.querySelectorAll('div')).filter(d=>d.textContent.trim()==='2024062995@edenuniversity.education');
-    nameEls.forEach(el=>{ el.textContent = p.email || p.name || ''; });
   } catch(e){ console.error('dashboard load', e); }
 })();
 </script>
+
 </body>
 </html>
